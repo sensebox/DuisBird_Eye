@@ -1,0 +1,26 @@
+{
+  "server": {
+    "url": "wiediversistmeingarten.org"
+  },
+  "station": {
+    "boxId": "999",
+    "environmentTimeDeltaInMinutes": 10,
+    "weightResetInMinutes": 240,
+    "checkForNotSentFilesInMinutes": 60,
+    "weightThreshold": 8,
+    "maxAcceptedWeight": 500,
+    "minimumTimeBetweenBirds": 30, 
+    "minimumBirdStayToKeepRecords": 6,
+    "maximumBirdStayForRecording": 30,
+    "calibration_weight": 103,
+    "calibration_weight_sensor_value": 561753,
+    "terminal_weight_sensor_value": 342867,
+    "scale_is_calibrated": false,
+    "cameraRotation": 180
+  },
+  "misc": {
+    "loglevel": 10,
+    "dev_mode": "no"
+  },
+  "creationDate": "2025-01-10 15:06:13"
+}

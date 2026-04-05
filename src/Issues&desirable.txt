@@ -1,0 +1,55 @@
+Probleme
+
+
+  
+
+Waage
+    Kalibrierung
+         -  Pins für Waage HX711 konfigurierbar in .json file wenn abweichend von 1 und 2 
+  
+        -  automatische Null Setzung (tare) nur nachts. 
+
+
+ENV Messung
+     
+        - ENV Json in eigenem SD Bereich sammeln und suchen
+        
+
+ 
+
+Webpage
+
+   
+    - Helligkeit ohne Automatische Belichtung AEC und Aut. Helligkeit und S/W Ausgleich in festem Intevall
+    
+
+
+Storage
+    - File to be send are not found
+
+
+Motion Detection 
+
+    - nachts mit geringer FPS  (1/20)
+
+    
+
+
+General
+
+   
+
+    - Bei Einstellungen nur sinnvolle Werte zulassen.  z.B  Jpeg Quality ,  FPS,  Resolution
+
+    - Simulate Bird sollte auch bei nacht gehen.
+
+    - Booten bei WiFi Verlust oder permanenten Übertragungsstörungen.
+
+    - Keine Datenübertragen wenn zu Board zu Heiss. 
+
+    - Keine Folder oder Files mit 1970 erstellen
+
+
+
+    
+    

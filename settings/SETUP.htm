@@ -1,0 +1,393 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Application setup</title> 
+    <style>
+      :root {
+        /* colors used on web pages - see https://www.w3schools.com/colors/colors_names.asp */
+        --buttonReady: grey;
+        --buttonActive: ForestGreen;
+        --buttonHover: green;
+        --buttonText: white;
+        --buttonLabel: black;
+        --itemInactive: lightgray;
+        --menuBackground: transparent;
+        --inputText: navy;
+        --pageText: WhiteSmoke;
+        --inputBackground: WhiteSmoke;
+        --alertMsg: orange;
+        --itemBorder: rgb(165, 152, 152);
+        --pageBackground:#415d30fd; /* nearly green */
+
+        /* logcolors */
+        --warnColor: rgb(235, 190, 108);
+        --errColor: red;
+        --chkColor: green;
+        --dbgColor: blue;
+
+        /* element sizes */
+        --bodySize:1rem; /* used as basis for element, padding, and font sizes */
+        --buttonSize: var(--bodySize);
+        --buttonHalf: calc(var(--buttonSize) / 2);
+        --buttonQuart: calc(var(--buttonSize) / 4);
+        --buttonDbl: calc(var(--buttonSize) * 2);
+        --inputSize: calc(var(--bodySize) * 0.9);
+        --headingSize: calc(var(--bodySize) * 1.25);
+        --subheadingSize: var(--bodySize);
+        --footerSize: calc(var(--bodySize) * 0.7);
+        --smallThumbSize: 1rem; /* must be specific value, not calc */
+        --bigThumbSize: 2rem; /* must be specific value, not calc */
+        --markerSize: 1rem; /* must be specific value, not calc */
+      }
+
+      html body {height: 100%;}
+
+      body {
+        font-family: Helvetica  !important;
+        background: var(--pageBackground);
+        color: var(--pageText);
+        font-size: var(--bodySize);
+      }
+
+      .hidden {
+        display: none
+      }
+
+      progress {
+        accent-color: var(--buttonActive);
+        width: calc(var(--buttonSize) * 15);
+      }
+
+      .fixed {
+        position: fixed;
+        top: 0;
+      }
+
+      .alertMsg {
+        left:10%;
+        bottom: var(--buttonDbl);
+        position:absolute;
+        display:block;
+        color:var(--alertMsg);
+        z-index:20;
+        height: var(--buttonDbl);
+      }
+
+      .header {
+        font-size: var(--headingSize);
+        padding-left: var(--buttonHalf);
+        font-weight:bold;
+      }
+
+      .subheader {
+        font-style: italic;
+        font-size: var(--subheadingSize);
+        padding-left: var(--buttonQuart);
+      }
+
+      .tab {
+        display: flex;
+        overflow: hidden;
+        background: var(--menuBackground);
+      }
+
+      .tab button {
+        background: var(--buttonReady);
+        float: left;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: var(--buttonHalf);
+        transition: 0.3s;
+        font-size: calc(var(--buttonSize) * 1.1);
+      }
+
+      .tab button.active {
+        box-shadow: 0 0 0 var(--buttonQuart) var(--buttonActive);
+        background: var(--buttonActive);
+      }
+
+      .tab button.hover {
+        background: var(--buttonHover);
+      }
+
+      .tab button.disabled {
+        cursor: default;
+        background: var(--itemInactive)
+      }
+
+      .tabcontent {
+        display: none;
+      }
+
+      .grid-cols3 {
+        grid-template-columns: calc(var(--buttonSize) * 14) calc(var(--buttonSize) * 12) calc(var(--buttonSize) * 12);
+      }
+
+      .grid-cols4 {
+        grid-template-columns: calc(var(--buttonSize) * 10) calc(var(--buttonSize) * 10) calc(var(--buttonSize) * 10) calc(var(--buttonSize) * 10)
+      }
+
+      .grid-cols3, .grid-cols4 {
+        display: grid;
+        background: none;
+        text-align: center;
+        font-size: var(--inputSize);
+        fill: var(--buttonLabel);
+        border: 0px solid var(--itemBorder);
+        dominant-baseline: middle;
+        text-anchor: middle;
+      }
+
+      .cfgTitle {
+        grid-column: 1/5;
+        text-align: left;
+      }
+
+      svg {
+        width: calc(var(--buttonSize) * 8);
+        height: var(--buttonDbl);
+      }
+
+      rect {
+        fill: var(--buttonReady);
+        width: 100%;
+        height: 100%;
+        
+        x: 0;
+        y: 0;
+        ry: 15%;
+      }
+
+      rect:active {
+        fill: var(--buttonActive);
+      }
+
+      rect:hover{
+        fill: var(--buttonHover);
+      }
+
+      text {
+        font-size: var(--buttonSize);
+        fill: var(--buttonText);
+        transform: translate(50%, 50%);
+        pointer-events: none;
+      }
+
+      .panel {
+        padding: 0 var(--buttonSize);
+        display: none;
+        background-color: var(--pageBackground);
+        overflow: hidden;
+      }
+
+      button {
+        display: block;
+        margin: var(--buttonQuart);
+        padding: var(--buttonQuart);
+        border: 0;
+        line-height: var(--headingSize);
+        cursor: pointer;
+        color: var(--buttonText);
+        background: var(--buttonReady);
+        border-radius: var(--buttonQuart);
+        font-size: var(--buttonSize);
+        outline: 0
+      }
+
+      button:active {
+       box-shadow: 0 0 0 var(--buttonQuart) var(--buttonActive);
+       background: var(--buttonActive);
+      }
+
+      button:hover {
+        background: var(--buttonHover);
+      }
+
+      button:disabled {
+        cursor: default;
+        background: var(--itemInactive)
+      }
+
+    </style>
+</head>
+
+<script>
+'use strict'
+             
+const isSecure = window.location.protocol == 'https:' ? true : false;
+const defaultPort = window.location.protocol == 'https:' ? 443 : 80;
+const webPort = !window.location.port ? defaultPort : window.location.port;
+const baseHost = document.location.hostname;
+const webHost = window.location.protocol + "//" + baseHost;
+const webServer = webHost + ":" + webPort;
+let refreshInterval = 3000;
+let checkInProgress = false;
+let readSSIDsInProgress=false;
+let hbTimer = null;
+
+const $ = document.querySelector.bind(document);
+
+
+
+// periodically check that connection is still up and get status
+        function heartbeat() {
+          if(!checkInProgress && ! readSSIDsInProgress) {
+            checkInProgress=true;
+            getLocalIP();
+          }
+          else {
+            if(readSSIDsInProgress==true) {
+               $('#currentSiteState').innerText='busy reading SSIDs';
+            } else {
+                $('#currentSiteState').innerText='** Stationsserver check Zeitüberschreitung. \nIst dieses Gerät im gleichen Netwerk wie die Station \nverbunden AP mit 192.168.4.1 oder Hausnetz? \nIst die Station betriebsbereit?';
+            }
+          }
+
+          clearTimeout(hbTimer);
+          hbTimer = setTimeout(heartbeat, refreshInterval);  
+        }
+        
+
+function processResponse(json) {
+    
+      $('#SSIDCombo').length=0;   // Empty the box before refilling
+
+      json.SSIDs.forEach( function (element) {
+          $('#SSIDCombo').options.add(new Option(element));
+      });
+
+      unfoldCombo();
+      readSSIDsInProgress=false;
+      
+}
+
+async function unfoldCombo() {
+    $('#SSIDCombo').size=$('#SSIDCombo').length // Try to Open the list of connections
+}    
+
+function handleFetchError(response) {
+    checkInProgress = false;
+    readSSIDsInProgress=false;
+    $('#currentSiteState').innerText='** Seite ist offline **';
+} 
+
+
+async function fillSSIDCombo() {
+
+   readSSIDsInProgress=true;
+
+
+    fetch(webServer+'/status?q2')
+    .then(response => response.ok
+        ? response.json()
+        : Promise.reject(response)) //throw if not 200-OK
+    
+        .then(json => processResponse(json)) //all good
+
+    .catch(response => handleFetchError(response)) //handle errors
+}
+
+
+function processResponseIP(json) {
+      checkInProgress = false;
+       if(json.nonAPIP != "0.0.0.0") {
+        $('#currentConnection').innerText = json.nonAPIP;   
+        $('#currentSSID').innerText = json.nonAPSSID;
+        } else {
+           $('#currentConnection').innerText = "---------";   
+           $('#currentSSID').innerText = "---------";
+           $('#macFirst3BasedNetAdr').innerText='';
+        }
+       $('#currentSiteState').innerText='';
+       $('#macFirst3BasedNetAdr').innerText= json.macFirst3;
+       
+}
+
+
+async function getLocalIP() {
+
+    //$('#currentConnection').innerText="das ist aus fillIDC";
+
+    fetch(webServer+'/status?q23')
+    .then(response => response.ok
+        ? response.json()
+        : Promise.reject(response)) //throw if not 200-OK
+    
+        .then(json => processResponseIP(json)) //all good
+
+    .catch(response => handleFetchError(response)) //handle errors
+}
+
+
+function ConfigRestart(){
+  if(document.getElementById('ST_SSID').value == ""  ) 
+     if (!window.confirm('Das SSID Feld ist leer. Weitermachen wird die WLAN Verbindung permanent loeschen. Trotzdem weitermachen?'))  return false; 
+ 
+  if (!window.confirm('Die Station wird nun neugestartet mit den angegbenen WLAN Daten.\nDie Verbindung zum AP wird dadurch unterbrochen\nund muss möglicherweise auf diesem Gerät wieder ausgewählt werden.'))  return false; 
+  fetch('/control?ST_SSID=' + encodeURI(document.getElementById('ST_SSID').value))
+  .then(r => { console.log(r); return fetch('/control?ST_Pass=' + encodeURI(document.getElementById('ST_Pass').value)) })
+  .then(r => { console.log(r); return fetch('/control?save=1') })     
+  .then(r => { console.log(r); return fetch('/control?reset=1') })
+  .then(r => { console.log(r); }); 
+  return false;
+}
+function ConfigWifi(){
+    if(document.getElementById('ST_SSID').value == ""  ) 
+     if (!window.confirm('Das SSID Feld ist leer. Weitermachen wird die WLAN Verbindung permanent loeschen. Trotzdem weitermachen?'))  return false; 
+ 
+  if (!window.confirm('Das Wifi der Station wird nun gestartet mit den angegbenen WLAN Daten.'))  return false; 
+  fetch('/control?ST_SSID=' + encodeURI(document.getElementById('ST_SSID').value))
+  .then(r => { console.log(r); return fetch('/control?ST_Pass=' + encodeURI(document.getElementById('ST_Pass').value)) })
+  .then(r => { console.log(r); return fetch('/control?save=1') })     
+  .then(r => { console.log(r); return fetch('/control?resetWifi=1') })
+  .then(r => { console.log(r); }); 
+  return false;
+}
+
+
+function fillSSID () {
+  $('#ST_SSID').value=  $('#SSIDCombo').value.split('(')[0].trimEnd();
+  $('#SSIDCombo').size=1;
+}
+</script>
+
+<body style="font-size:18px;"  onload="return heartbeat();">
+
+ <div style="margin: 10px; border-color: gray;  max-width: max-content ;   border:solid; border   align-content: center;">
+ <p style="margin: 10px;">Netzwerk (Wifi) einrichten...</p>
+ </div>
+ <div id="currentSiteState"  style="margin: 5px; color: WhiteSmoke; background: red;">**Diese Seite ist Offline**</div>  
+<table>
+  <tr><td>  SSID</td>   <td>&nbsp;</td>  <td><input id="ST_SSID"  style="font-size:medium;" name="ST_SSID" length=32 placeholder="Router SSID" class="input"></td>
+  </tr> <tr>
+    <td>Password</td>   <td>&nbsp;</td> <td><input id="ST_Pass"   style="font-size:medium;" name="ST_Pass" length=64 placeholder="Router password" class="input"></td>
+  </tr>
+  <tr></tr>
+  <td>&nbsp;</td> <td>&nbsp;</td><td>
+        <button type="button" style="color:  WhiteSmoke; font-size:medium;" onclick= "return ConfigRestart()">➤&nbsp;Verbinden mit Neustart</button>&nbsp;
+        
+        <!--button type="button" onclick="window.location.reload;">Cancel</button-->
+    <td>&nbsp;</td> <td>&nbsp;</td><td>
+       
+         <button type="button" style="font-size:medium;" onclick= "return ConfigWifi()">➤&nbsp;Verbinden ohne Neustart</button>&nbsp;
+        <!--button type="button" onclick="window.location.reload;">Cancel</button-->
+    </td></tr>
+    
+  </table>
+  <br/>
+      WLAN:  <span id="currentSSID">**unbekannt**</span> <br />Aufruf mit IP-Adresse: <span id="currentConnection">**unbekannt**</span>  <br/>
+              oder Netzwerkname:   <span id="#macFirst3BasedNetAdr">**unbekannt** </span>  <br/> 
+
+  <br/>
+  <button type="button" style="font-size:medium;" onclick= "return fillSSIDCombo()">➤&nbsp;Suche erreichbare WLANs<br/>Das dauert ca. 10s</button>&nbsp;
+  <br>
+  <select id="SSIDCombo"  onchange="fillSSID()"></select>
+  <br><br>
+  <!--br/><br/><a href="/web?OTA.htm"><button>OTA Update</button></a-->
+    <a href="javascript:history.back()" style="color: WhiteSmoke;">Zurück</a>
+<br><br><br>
+</body>
+</html>
