@@ -57,7 +57,7 @@ int lampType; // how lamp is used
 bool servoUse; // true to use pan / tilt servo control
 bool voltUse; // true to report on ADC pin eg for for battery
 // microphone cannot be used on IO Extender
-bool micUse; // true to use external I2S microphone 
+bool micUse = false; // true to use external I2S microphone 
 bool wakeUse = false; // true to allow app to sleep and wake
 bool stickUse; // true to use joystick
 

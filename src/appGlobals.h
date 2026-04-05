@@ -41,7 +41,9 @@ CAMERA_MODEL_ESP32S3_CAM_LCD
   #ifdef BIRDIARY
    // #define CAMERA_MODEL_ESP32S3_CAM_OV2640     // Set this for the UCIPAL Board   To,  make this dynamically
 
-    #define CAMERA_MODEL_XIAO_ESP32S3         // Set This for the Seed XIAO Sense Board  
+    // #define CAMERA_MODEL_XIAO_ESP32S3         // Set This for the Seed XIAO Sense Board  
+
+    #define CAMERA_MODEL_SENSEBOX_EYE         // Set This for the Seed XIAO Sense Board  
     
    // #define SOC_SDMMC_USE_GPIO_MATRIX  
    // #define SDCARD_MODEL_ESP32S3_N16R8
@@ -167,6 +169,10 @@ CAMERA_MODEL_ESP32S3_CAM_LCD
 #define SD_MMC_CLK 7 
 #define SD_MMC_CMD 9
 #define SD_MMC_D0 8
+#elif defined(CAMERA_MODEL_SENSEBOX_EYE)
+#define SD_MMC_CLK 39 
+#define SD_MMC_CMD 38
+#define SD_MMC_D0 40
 #elif defined(CAMERA_MODEL_TTGO_T_CAMERA_PLUS)
 #define SD_MMC_CLK 21 // SCLK
 #define SD_MMC_CMD 19 // MOSI

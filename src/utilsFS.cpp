@@ -104,6 +104,17 @@ static void listFolder(const char* rootDir) {
 
 bool startStorage()
 {
+  pinMode(3,OUTPUT);
+    digitalWrite(3,LOW);
+
+  pinMode(43,OUTPUT);
+    digitalWrite(43,HIGH);
+    delay(500);
+
+  LOG_INF("sd card pins enabled/disabled");
+
+  // gpio_set_direction(GPIO_NUM_43, GPIO_MODE_OUTPUT);
+  //   gpio_set_level(GPIO_NUM_43, 1);
   // start required storage device (SD card or flash file system)
   bool res = false;
   if ((fs::SDMMCFS *)&STORAGE == &SD_MMC)

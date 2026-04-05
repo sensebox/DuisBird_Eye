@@ -39,7 +39,11 @@
 // BME280
   #define  I2C_SDA 5 //  D4 an Seeed XIAO sense,  18 an UICPAL
   #define  I2C_SCL 6 //  D5 an Seeed XIAO sense,  17 an UICPAL
- 
+ #endif
+ #ifdef CAMERA_MODEL_SENSEBOX_EYE
+  #define DHT_Pin  -1 
+  #define  I2C_SDA 2 // D2 an Sensebox Eye
+  #define  I2C_SCL 1 // D1 an Sensebox Eye
 
 #else
 // DHT 

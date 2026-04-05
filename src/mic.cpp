@@ -166,7 +166,8 @@ void startAudio() {
   // start audio recording and write recorded audio to SD card as WAV file 
   // combined into AVI file as PCM channel on FTP upload or browser download
   // so can be read by media players
-  if (micUse && micGain) {
+  if (false && micGain) {
+    LOG_INF("nooooooo");
     wavFile = STORAGE.open(WAVTEMP, FILE_WRITE);
     wavFile.write(wavHeader, WAV_HEADER_LEN); 
     wakeTask(micHandle);
@@ -197,7 +198,9 @@ void finishAudio(bool isValid) {
 }
 
 void prepMic() {
-  if (micUse) { 
+  if (false) { 
+
+    LOG_INF("nooooooo");
     if (micSckPin && micSWsPin && micSdPin) {
       micType = micSckPin == -1 ? PDM_MIC : I2S_MIC;
       LOG_DBG("Sound recording is available using %s mic on I2S%i", micType ? "PDM" : "I2S", I2S_CHAN);

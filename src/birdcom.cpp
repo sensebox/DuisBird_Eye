@@ -282,7 +282,7 @@ bool BirdCom::sendMovement(const char *name)
     if (videoFile)
       videoLength = videoFile.size();
 
-    File audioFile = fp.open(mvs.currentWavFileName);
+    File audioFile = fp.open("/test_1.mp3");
     if (audioFile)
       audioLength = audioFile.size();
 
@@ -379,7 +379,7 @@ bool BirdCom::sendMovement(const char *name)
 
           stringPart("json", String((char *)jsonBuffer));
           filePart("videoKey", videoFile, mvs.currentAviFileName + 1, "video/avi"); // + 1 to skip leading slash
-          filePart("audioKey", audioFile, mvs.currentWavFileName + 1, "audio/wav");
+          filePart("audioKey", audioFile, "/test_1.mp3", "audio/mpeg");
           endPart();
           int reponseStatus = statusFromResponse(wiFiClientSecure);
           LOG_INF("Movement of %s sent with status: %d\n",mvs.currentAviFileName, reponseStatus);

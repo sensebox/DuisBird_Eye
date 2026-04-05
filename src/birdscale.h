@@ -65,6 +65,11 @@
 
     //#define HX711_CLK_Pin 1  // on D0 , 15 an UICPAL
     //#define HX711_Data_Pin 2 // On D1 , 16 an UICPAL
+#endif 
+#ifdef CAMERA_MODEL_SENSEBOX_EYE
+
+    #define HX711_CLK_Pin 48  // on D0 , 15 an UICPAL
+    #define HX711_Data_Pin 14 // On D1 , 16 an UICPAL
 
 #else
    #define HX711_CLK_Pin 15
