@@ -25,7 +25,7 @@
 
 #pragma once
 #include "birdiary.h"
-#include "bme280.h"
+#include "bme680.h"
 //#include <AM2302-Sensor.h>
 
 
@@ -36,7 +36,7 @@
 // DHT 
   #define DHT_Pin 3 //was 1 
 
-// BME280
+// BME680_CUSTOM
   #define  I2C_SDA 5 //  D4 an Seeed XIAO sense,  18 an UICPAL
   #define  I2C_SCL 6 //  D5 an Seeed XIAO sense,  17 an UICPAL
  #endif
@@ -49,7 +49,7 @@
 // DHT 
   #define DHT_Pin  1 
 
-// BME280
+// BME680_CUSTOM
   #define  I2C_SCL  17    
   #define  I2C_SDA  18
 
@@ -68,7 +68,7 @@ class BirdEnvironment
 
     bool isSensorAvailable();
 
-    bool CheckSensorBME280();
+    bool CheckSensorBME680_CUSTOM();
 
     float getTemperatur();
     float getrelHumidity();
@@ -89,8 +89,8 @@ class BirdEnvironment
 
 private:
 
-    BME280 _bme280; 
-    bool _bme280IsAvailable = false;
+    BME680_CUSTOM _bme680; 
+    bool _bme680IsAvailable = false;
     
     //AM2302::AM2302_Sensor _am2302{ DHT_Pin };
 
