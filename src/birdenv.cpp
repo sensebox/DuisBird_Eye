@@ -68,6 +68,7 @@ bool BirdEnvironment::CheckSensorBME680_CUSTOM(){
       return false;
     }
   // remember the working sensor in this object
+  LOG_INF("BME680_CUSTOM sensor found and working at address: 0x%02X\n", BME680_CUSTOM::Addr0x76); 
   this->_bme680IsAvailable = true;
   return true;   // Success
 
@@ -154,11 +155,14 @@ bool BirdEnvironment::readSensorValues() {
       //  LOG_INF("current millis %d, last millis %d , diff = %d", millis(), lastReadMillis, millis() - lastReadMillis);
         if(millis() - lastReadMillis > 3000) {
            this->_bme680.read(data);
-           temperature=data.temperature / 1000.0;
-           relHumidity=data.humidity / 10.0; 
+           temperature=data.temperature;
+           relHumidity=data.humidity; 
            lastReadMillis =millis();
         }
+        LOG_INF("BME680_CUSTOM sensor values read: temperature = %0.1f°C ,  humidity = %0.1f rH", temperature, relHumidity);
         return true;
+    } else {
+        LOG_ERR("BME680_CUSTOM sensor not available, cannot read values.");
     }
   return false;
 }

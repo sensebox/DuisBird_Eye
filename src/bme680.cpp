@@ -49,6 +49,15 @@ bool BME680_CUSTOM::begin() {
   if (bme680.status < BSEC_OK || bme680.sensor.status < BME68X_OK) {
     return false;
   }
+  LOG_INF("warming up BME680 sensor...");
+  for(int i = 0; i < 25; i++) {
+    if (bme680.run()) {
+      bmeTemperatur = bme680.getData(BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_TEMPERATURE).signal;
+      bmeHumidity = bme680.getData(BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_HUMIDITY).signal;
+    }
+    delay(100);
+  }
+  LOG_INF("bmeTemperatur = %0.1f°C ,  bmeHumidity = %0.1f rH", bmeTemperatur, bmeHumidity);
   return true;
 }
 
